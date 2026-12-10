@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Secret Surprise For You ❤️</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="stars" id="stars"></div>
+
+    <main class="container">
+
+        <!-- Welcome Screen -->
+        <section id="welcome" class="screen active">
+            <div class="tag">✨ A LITTLE MYSTERY ✨</div>
+
+            <h1>Hey, You! 👀</h1>
+
+            <p>
+                Someone has prepared a little surprise
+                just for you.
+            </p>
+
+            <p class="small-text">
+                But first... can you solve the mystery?
+            </p>
+
+            <button class="main-btn" id="startBtn">
+                Discover Your Surprise →
+            </button>
+        </section>
+
+        <!-- Mystery Screen -->
+        <section id="mystery" class="screen">
+            <div class="tag">🎁 SECRET DELIVERY</div>
+
+            <h1>Something is waiting...</h1>
+
+            <p>Are you brave enough to open it?</p>
+
+            <div class="gift-area">
+                <div class="gift" id="gift">
+                    <div class="gift-lid"></div>
+                    <div class="gift-bow"></div>
+                    <div class="gift-box">
+                        <div class="ribbon"></div>
+                    </div>
+                </div>
+            </div>
+
+            <p id="hint">It's not an ordinary gift! ✨</p>
+
+            <button class="main-btn" id="openBtn">
+                Don't Open This 👀
+            </button>
+        </section>
+
+        <!-- Surprise Screen -->
+        <section id="surprise" class="screen">
+            <div class="tag">💜 SURPRISE UNLOCKED</div>
+
+            <h1>You found it!</h1>
+
+            <div class="letter">
+                <div class="letter-icon">💌</div>
+
+                <h2>A Little Note For You</h2>
+
+                <p class="message">
+                    Heyyy! ❤️
+                    <br><br>
+                    You know what? Not every special
+                    moment needs a special occasion.
+                    <br><br>
+                    Sometimes, we just want to remind
+                    someone that they make our world
+                    a little brighter.
+                    <br><br>
+                    Thank you for all the laughs,
+                    random conversations and beautiful
+                    memories.
+                    <br><br>
+                    Keep smiling, keep shining and
+                    never change your amazing self!
+                    <br><br>
+                    This little surprise is just to
+                    remind you that you are special.
+                </p>
+
+                <h3>Stay Awesome! 🌸</h3>
+            </div>
+
+            <button class="main-btn" id="finalBtn">
+                One Last Surprise ✨
+            </button>
+        </section>
+
+        <!-- Final Screen -->
+        <section id="final" class="screen">
+            <div class="final-heart">💜</div>
+
+            <h1>Just For You!</h1>
+
+            <p class="final-message">
+                No birthday.<br>
+                No celebration.<br>
+                No special occasion.
+            </p>
+
+            <h2>Just a random surprise<br>
+                for an amazing friend! ❤️</h2>
+
+            <p class="small-text">
+                Made with friendship, a little creativity
+                and lots of smiles.
+            </p>
+
+            <button class="main-btn" id="replayBtn">
+                Experience Again ↻
+            </button>
+        </section>
+
+    </main>
+
+    <div id="confetti"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>

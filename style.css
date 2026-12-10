@@ -1,0 +1,297 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background:
+        radial-gradient(ellipse at top, #39205f, #160e2d 55%, #090719);
+    color: white;
+    font-family: 'Segoe UI', sans-serif;
+    overflow-x: hidden;
+}
+
+.container {
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 25px 16px;
+    position: relative;
+    z-index: 2;
+}
+
+.screen {
+    display: none;
+    width: 100%;
+    max-width: 600px;
+    text-align: center;
+    animation: appear 0.8s ease;
+}
+
+.screen.active {
+    display: block;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(25px) scale(0.96);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.tag {
+    display: inline-block;
+    padding: 10px 20px;
+    border: 1px solid #bd91ff;
+    border-radius: 30px;
+    color: #e6caff;
+    font-size: 12px;
+    letter-spacing: 3px;
+    margin-bottom: 28px;
+}
+
+h1 {
+    font-size: clamp(36px, 8vw, 58px);
+    margin-bottom: 20px;
+    background: linear-gradient(90deg, #fff, #e7b9ff, #ffb8dd);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+p {
+    color: #e1d7ef;
+    font-size: 17px;
+    line-height: 1.8;
+}
+
+.small-text {
+    font-size: 13px;
+    color: #bcaed0;
+    margin-top: 15px;
+}
+
+.main-btn {
+    margin-top: 30px;
+    padding: 15px 30px;
+    border: none;
+    border-radius: 40px;
+    background: linear-gradient(135deg, #d77aff, #ff80b8);
+    color: #260e39;
+    font-weight: bold;
+    font-size: 15px;
+    cursor: pointer;
+    box-shadow: 0 0 25px #cf73ff66;
+    transition: 0.3s;
+}
+
+.main-btn:hover {
+    transform: translateY(-5px) scale(1.04);
+    box-shadow: 0 0 35px #e98aff;
+}
+
+/* 3D GIFT BOX */
+
+.gift-area {
+    height: 270px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    perspective: 800px;
+}
+
+.gift {
+    position: relative;
+    width: 160px;
+    height: 150px;
+    animation: float 3s ease-in-out infinite;
+    transform-style: preserve-3d;
+}
+
+.gift-box {
+    position: absolute;
+    width: 150px;
+    height: 110px;
+    bottom: 0;
+    left: 5px;
+    background: linear-gradient(135deg, #ff8cc7, #a83cbd);
+    border-radius: 5px 5px 12px 12px;
+    box-shadow: 0 15px 35px #0008;
+}
+
+.ribbon {
+    position: absolute;
+    left: 60px;
+    width: 30px;
+    height: 100%;
+    background: #ffe2f5;
+}
+
+.gift-lid {
+    position: absolute;
+    width: 170px;
+    height: 35px;
+    left: 0;
+    top: 7px;
+    z-index: 3;
+    border-radius: 8px;
+    background: linear-gradient(135deg, #ffb1df, #dc62be);
+    box-shadow: 0 5px 15px #0005;
+}
+
+.gift-bow {
+    position: absolute;
+    width: 55px;
+    height: 30px;
+    left: 58px;
+    top: -18px;
+    z-index: 4;
+    border: 9px solid #ffe2f5;
+    border-radius: 50% 50% 10% 50%;
+    transform: rotate(-15deg);
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0) rotateY(-5deg); }
+    50% { transform: translateY(-18px) rotateY(5deg); }
+}
+
+.gift.open .gift-lid {
+    animation: openLid 0.9s forwards;
+}
+
+@keyframes openLid {
+    to {
+        transform: translateY(-100px) rotate(-20deg);
+        opacity: 0.3;
+    }
+}
+
+/* LETTER */
+
+.letter {
+    margin: 25px auto;
+    max-width: 470px;
+    background: linear-gradient(145deg, #fff4fa, #f2dcff);
+    color: #54265f;
+    padding: 30px 25px;
+    border-radius: 20px;
+    box-shadow: 0 15px 60px #0006;
+}
+
+.letter-icon {
+    font-size: 45px;
+    margin-bottom: 10px;
+}
+
+.letter h2 {
+    margin-bottom: 20px;
+    color: #963a8c;
+}
+
+.letter .message {
+    color: #654568;
+    font-size: 15px;
+    text-align: left;
+    line-height: 1.85;
+}
+
+.letter h3 {
+    margin-top: 22px;
+    color: #b53c91;
+}
+
+/* FINAL SCREEN */
+
+.final-heart {
+    font-size: 100px;
+    animation: heartbeat 1.2s infinite;
+}
+
+@keyframes heartbeat {
+    50% { transform: scale(1.2); }
+}
+
+.final-message {
+    font-size: 20px;
+    margin: 25px 0;
+}
+
+#final h2 {
+    color: #ffb9e3;
+    line-height: 1.6;
+}
+
+/* STARS */
+
+.stars {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 1;
+}
+
+.star {
+    position: absolute;
+    width: 3px;
+    height: 3px;
+    background: white;
+    border-radius: 50%;
+    box-shadow: 0 0 10px white;
+    animation: twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle {
+    from { opacity: 0.2; transform: scale(0.7); }
+    to { opacity: 1; transform: scale(1.5); }
+}
+
+/* CONFETTI */
+
+.confetti-piece {
+    position: fixed;
+    top: -15px;
+    width: 9px;
+    height: 13px;
+    z-index: 10;
+    pointer-events: none;
+    animation: fall 3s linear forwards;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh) rotate(720deg);
+        opacity: 0;
+    }
+}
+
+@media (max-width: 480px) {
+    .gift-area {
+        height: 240px;
+    }
+
+    .letter {
+        padding: 23px 18px;
+    }
+
+    .main-btn {
+        padding: 14px 23px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+    }
+}
